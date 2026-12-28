@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReadFirst benchmark</title>
+<link rel="stylesheet" href="theme.css">
+<script type="module" src="bench.js"></script>
+</head>
+<body>
+<main>
+  <h1>Benchmark</h1>
+  <p class="muted" id="about"></p>
+
+  <section class="card">
+    <h2>Set up the run</h2>
+    <div id="models"></div>
+    <label class="check"><input type="checkbox" id="native" checked> Let the provider enforce the JSON schema</label>
+    <small>Untick this to see more failures and retries. Every reply is checked either way.</small>
+    <label for="limit">Number of tasks</label>
+    <input type="number" id="limit" min="1">
+    <div class="row" style="margin-top:14px">
+      <button class="primary" id="run">Run benchmark</button>
+      <button id="resume" hidden>Resume</button>
+      <button id="stop" hidden>Stop</button>
+    </div>
+  </section>
+
+  <section class="card" id="now" hidden>
+    <p id="status" role="status"></p>
+    <progress id="bar" value="0" max="1"></progress>
+    <pre id="raw" style="margin-top:10px;min-height:110px"></pre>
+  </section>
+
+  <section class="card" id="results" hidden>
+    <h2>Results</h2>
+    <div class="scroll"><table id="summary"></table></div>
+    <div class="row" style="margin:14px 0">
+      <button id="md">Download RESULTS.md</button>
+      <button id="csv">Download CSV</button>
+      <button id="json">Download raw JSON</button>
+    </div>
+    <h2>Every task</h2>
+    <div class="scroll"><table id="detail"></table></div>
+  </section>
+</main>
+</body>
+</html>

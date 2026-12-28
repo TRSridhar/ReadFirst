@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReadFirst settings</title>
+<link rel="stylesheet" href="theme.css">
+<script type="module" src="options.js"></script>
+</head>
+<body>
+<main style="max-width:680px">
+  <h1>ReadFirst settings</h1>
+  <p class="muted">Saved only in this Chrome profile. <a href="bench.html" target="_blank">Open the benchmark</a></p>
+
+  <section class="card">
+    <h2>What you like to read</h2>
+    <label for="interests">Your interests</label>
+    <textarea id="interests" rows="3"></textarea>
+    <small>The read, skim or skip verdict is based on this.</small>
+  </section>
+
+  <section class="card">
+    <h2>Gemini (free)</h2>
+    <label for="geminiKey">API key</label>
+    <input id="geminiKey" type="password" autocomplete="off">
+    <small>Get one at <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> with your personal account.</small>
+    <label for="gemini">Model</label>
+    <input id="gemini" list="geminiModels">
+    <datalist id="geminiModels">
+      <option value="gemini-3.5-flash-lite"></option>
+      <option value="gemini-3.8-flash"></option>
+    </datalist>
+    <div class="row" style="margin-top:12px"><button data-test="gemini">Test</button><span class="grow" id="gemini-result" role="status"></span></div>
+  </section>
+
+  <section class="card">
+    <h2>Ollama (local)</h2>
+    <label for="ollama">Main model</label>
+    <input id="ollama">
+    <div class="row" style="margin-top:12px"><button data-test="ollama">Test</button><span class="grow" id="ollama-result" role="status"></span></div>
+    <label for="spare">Spare model (optional)</label>
+    <input id="spare">
+    <small>A second local model, in case free Gemini is unavailable.</small>
+    <div class="row" style="margin-top:12px"><button data-test="spare">Test</button><span class="grow" id="spare-result" role="status"></span></div>
+  </section>
+
+  <section class="card">
+    <h2>Speed</h2>
+    <label for="maxChars">Page text to send (characters)</label>
+    <input id="maxChars" type="number" min="500" max="8000" step="100">
+    <small>1,500 suits an older laptop. More text is slower on Ollama.</small>
+    <label for="geminiPauseMs">Pause between Gemini benchmark calls (milliseconds)</label>
+    <input id="geminiPauseMs" type="number" min="0" max="60000" step="500">
+  </section>
+
+  <div class="row"><button class="primary" id="save">Save settings</button><span id="saved" role="status"></span></div>
+</main>
+</body>
+</html>
